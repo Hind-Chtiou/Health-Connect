@@ -1,0 +1,80 @@
+/* HEALTH CONNECT — language chrome: switcher, Arabic and Tamazight fonts, right-to-left layout */
+
+/* ---------- fonts ---------- */
+html[lang='ar'] body { font-family: 'Noto Sans Arabic', 'Manrope', system-ui, sans-serif; }
+html[lang='ar'] h1, html[lang='ar'] h2, html[lang='ar'] h3, html[lang='ar'] h4, html[lang='ar'] h5,
+html[lang='ar'] .brand-name, html[lang='ar'] .card-name, html[lang='ar'] .stat-value { font-family: 'Noto Sans Arabic', 'Sora', sans-serif; }
+html[lang='zgh'] .lang-opt, html[lang='zgh'] .lang-current { font-family: 'Noto Sans Tifinagh', 'Manrope', sans-serif; }
+
+/* ---------- switcher ---------- */
+.lang-select { position: relative; display: inline-flex; align-items: center; }
+.lang-select > svg { width: 17px; height: 17px; position: absolute; inset-inline-start: 10px; color: var(--ink-500); pointer-events: none; }
+.lang-select select {
+  appearance: none; border: 1px solid var(--line); background: #fff; color: var(--ink-700);
+  border-radius: var(--r-pill); min-height: 40px; padding: 6px 40px 6px 34px;
+  font-size: .84rem; font-weight: 700; cursor: pointer;
+}
+.lang-select .lang-current {
+  position: absolute; inset-inline-end: 10px; font-size: .7rem; font-weight: 800;
+  color: var(--teal-700); pointer-events: none; letter-spacing: .04em;
+}
+.lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lang-opt {
+  min-height: 46px; border-radius: 12px; border: 1px solid var(--line); background: #fff;
+  font-size: .9rem; font-weight: 700; color: var(--ink-700);
+}
+.lang-opt[aria-pressed='true'] { background: var(--teal-800); border-color: var(--teal-800); color: #fff; }
+.drawer-lang { padding: 14px 0 4px; display: grid; gap: 8px; }
+.drawer-lang > p { font-size: .7rem; font-weight: 800; letter-spacing: .06em; color: var(--ink-400); }
+
+/* ---------- right to left ---------- */
+html[dir='rtl'] body { text-align: right; }
+html[dir='rtl'] .header-actions { margin-left: 0; margin-inline-start: auto; }
+html[dir='rtl'] .main-nav { margin-left: 0; margin-inline-end: 12px; }
+html[dir='rtl'] .brand-name { letter-spacing: 0; }
+html[dir='rtl'] .eyebrow { letter-spacing: 0; }
+html[dir='rtl'] .link-arrow svg,
+html[dir='rtl'] .crumbs svg,
+html[dir='rtl'] .m-link > svg,
+html[dir='rtl'] .btn > svg[data-dir] { transform: scaleX(-1); }
+html[dir='rtl'] .link-arrow:hover svg { transform: scaleX(-1) translateX(3px); }
+html[dir='rtl'] .drawer { transform: translateX(-100%); }
+html[dir='rtl'] .drawer[data-open='true'] { transform: none; }
+html[dir='rtl'] .search-box svg { left: auto; inset-inline-start: 14px; }
+html[dir='rtl'] .search-box .input { padding-left: 16px; padding-right: 44px; }
+html[dir='rtl'] .select { background-position: left 14px center; padding-right: 16px; padding-left: 42px; }
+html[dir='rtl'] .pw-toggle { right: auto; inset-inline-end: 6px; }
+html[dir='rtl'] .pw-wrap .input { padding-right: 16px; padding-left: 52px; }
+html[dir='rtl'] .card-media .pill { left: auto; inset-inline-start: 10px; }
+html[dir='rtl'] .hero-badge { right: auto; inset-inline-end: 14px; }
+html[dir='rtl'] .timeline li::before { left: auto; inset-inline-start: 8px; }
+html[dir='rtl'] .bubble li::before { left: auto; right: 4px; }
+html[dir='rtl'] .bubble li { padding-left: 0; padding-right: 16px; }
+html[dir='rtl'] .msg--user { margin-left: 0; margin-inline-start: auto; }
+html[dir='rtl'] .map-controls { right: auto; inset-inline-end: 10px; }
+html[dir='rtl'] .map-card .mc-close { right: auto; inset-inline-start: 8px; }
+html[dir='rtl'] .m-sub a { padding-left: 4px; padding-right: 16px; border-left: 0; border-right: 2px solid var(--line); }
+html[dir='rtl'] .chips, html[dir='rtl'] .steps, html[dir='rtl'] .day-strip, html[dir='rtl'] .tabs { direction: rtl; }
+html[dir='rtl'] .footer-bottom, html[dir='rtl'] .between { direction: rtl; }
+html[dir='rtl'] .float-card { text-align: right; }
+
+/* the header is tight on phones: the switcher lives in the drawer there */
+@media (max-width: 1279px) {
+  .site-header .lang-switch { display: none; }
+}
+@media (min-width: 1280px) {
+  .header-actions { gap: 10px; }
+  .lang-select select { min-height: 36px; font-size: .8rem; }
+}
+
+/* long French and Arabic labels: keep the desktop navigation on one line */
+@media (min-width: 1024px) {
+  .main-nav ul { flex-wrap: nowrap; }
+  .nav-link { white-space: nowrap; }
+}
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .nav-link { font-size: .84rem; padding: 8px 9px; }
+  .main-nav { margin-left: 4px; }
+  .header-inner { gap: 8px; }
+}
+html[dir='rtl'] .nav-link { white-space: nowrap; }
